@@ -1,0 +1,261 @@
+/* ---------- SETTINGS YOU MAY WANT TO CHANGE ---------- */
+:root{
+  /* Handwritten introduction (scan): size and position */
+  --handwriting-width:100%;          /* e.g. 80% or 420px */
+  --handwriting-align:center;        /* start, center or end */
+  --handwriting-space:28px;          /* clear area around it */
+
+  /* Colours, taken from the theme reference */
+  --paper:#f7f7f5; --rule:#e9eae9; --ink:#171512;
+  --yellow:#f3c545; --blue:#2850d2; --pink:#ff5a92; --green:#1fb573; --mint:#a9dcc5; --orange:#e8633a;
+  --muted:#55524d;
+
+  --body:"Schibsted Grotesk",system-ui,sans-serif;
+  --mono:"Space Mono",ui-monospace,monospace;
+  --pixel:"Jersey 10","Space Mono",monospace;
+  --hand:"Kagwade Hand",cursive;     /* Tanmay's own handwriting: used only for the introduction */
+}
+@font-face{font-family:"Kagwade Hand";src:url(assets/fonts/KagwadeHand-Regular.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Jersey 10";src:url(assets/fonts/jersey-10.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Space Mono";src:url(assets/fonts/space-mono-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Schibsted Grotesk";src:url(assets/fonts/schibsted-grotesk-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Schibsted Grotesk";src:url(assets/fonts/schibsted-grotesk-600.woff2) format("woff2");font-weight:600;font-display:swap}
+
+/* ---------- BASE ---------- */
+*{box-sizing:border-box;min-width:0}
+html{color-scheme:light;scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:17px/1.6 var(--body);overflow-x:clip;
+  background:linear-gradient(var(--rule) 1px,#0000 1px) 0 0/40px 40px,linear-gradient(90deg,var(--rule) 1px,#0000 1px) 0 0/40px 40px,var(--paper)}
+:root{--side:max(56px,calc((100vw - 1260px)/2))}      /* space left and right of the content */
+section{padding:88px var(--side)}
+h1,h2,h3,h4,p,ul,dl,dd,figure{margin:0;padding:0}
+ul{list-style:none}
+h2{display:flex;align-items:center;gap:16px;font-size:clamp(34px,4.4vw,56px);line-height:1.1;font-weight:600;letter-spacing:-.025em;margin-bottom:40px}
+h3{font-size:22px;line-height:1.25;font-weight:600;letter-spacing:-.01em}
+[hidden]{display:none!important}
+a{color:inherit;text-underline-offset:.2em}
+img{display:block;width:100%;height:auto}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.hand{font-family:var(--hand)}
+.i{width:56px;height:56px;stroke:currentColor;flex:none}
+.skip{position:absolute;left:-999px;background:var(--ink);color:#fff;padding:12px 18px;z-index:9}.skip:focus{left:8px;top:8px}
+svg{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+
+/* Missing information: highlighted until you fill it in */
+.todo{border:1.5px dashed currentColor;padding:4px 10px;font-size:15px;width:fit-content;max-width:100%;background:#f3c54540}
+a[href^="ADD-"]{opacity:.75;text-decoration:none;border-style:dashed!important;cursor:default}
+a[href^="ADD-"]:not([aria-label])::after{content:" (to add)"}
+
+/* Launch mode: hides everything unfinished. Turn off by deleting class="launch" in index.html */
+.launch .todo,.launch .draft,.launch a[href^="ADD-"]{display:none!important}
+.launch .certs{grid-template-columns:minmax(0,460px)}
+
+/* ---------- NAVIGATION ---------- */
+.nav{padding-inline:calc(var(--side) - 20px);position:sticky;top:0;z-index:5;display:flex;align-items:stretch;background:#fff;border-bottom:2px solid var(--ink);font:700 13px/1 var(--mono);text-transform:uppercase}
+.nav a{text-decoration:none;padding:17px 15px;display:block}
+.brand{font:26px/1 var(--pixel)!important;padding:14px 20px 10px!important;background:var(--ink);color:#fff}
+#links{display:flex;flex:1}
+#links a:hover{text-decoration:underline}
+#links a[aria-current]{background:var(--yellow)}
+#links a:last-child{margin-left:auto}
+.menu{display:none;margin-left:auto;font:inherit;text-transform:inherit;background:var(--yellow);color:var(--ink);border:0;padding:0 22px;min-height:48px;cursor:pointer}
+
+/* ---------- HOME: camera -> chip -> robot arm ---------- */
+.hero{position:relative;display:grid;grid-template-columns:220px minmax(0,1fr) 370px;gap:44px;align-items:center;padding-block:56px 72px;min-height:calc(100svh - 52px);border-bottom:2px solid var(--ink);background:radial-gradient(ellipse 36% 62% at 46% 55%,var(--paper) 72%,#f7f7f500),url(assets/images/pcb.svg)}
+.hero>*{position:relative}
+.hero .wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.wires path{stroke-width:3}.wires circle{fill:var(--yellow)}
+.intro{text-align:center}
+.hello{font-size:22px;font-weight:600;margin-bottom:26px}
+.chip{position:relative;display:inline-block;margin-bottom:34px}
+.chip::before,.chip::after{content:"";position:absolute;top:22px;bottom:22px;width:18px;border:solid var(--ink);border-width:0 0 0 2px;background:repeating-linear-gradient(var(--ink) 0 2px,var(--yellow) 2px 12px,var(--ink) 12px 14px,#0000 14px 26px)}
+.chip::before{right:100%}.chip::after{left:100%;border-width:0 2px 0 0}
+h1{position:relative;padding:30px 40px 20px;font:400 clamp(84px,9.6vw,136px)/.78 var(--pixel);letter-spacing:.01em;background:var(--ink);color:#fff;border-radius:6px}
+h1::before,h1::after{content:"";position:absolute;left:26px;right:26px;height:16px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,var(--yellow) 2px 12px,var(--ink) 12px 14px,#0000 14px 26px)}
+h1::before{bottom:100%}h1::after{top:100%}
+h1 span{display:block}
+.notes{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.note{font-weight:600;font-size:16px;line-height:1.2;padding:8px 14px}
+.note.y{background:var(--yellow)}.note.m{background:var(--mint)}
+.role{font-size:clamp(25px,2.7vw,34px);line-height:1.15;font-weight:600;letter-spacing:-.025em;text-wrap:balance}
+.lead{max-width:44ch;margin:14px auto 24px;color:var(--muted);font-size:18px;text-wrap:pretty}
+.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{border:2px solid var(--ink);background:#fff;padding:11px 20px;font-weight:600;text-decoration:none}
+.btn:hover{background:var(--yellow)}.btn.dark{background:var(--ink);color:#fff}.btn.dark:hover{background:var(--blue)}
+.social{display:flex;justify-content:center;gap:12px;margin-top:22px}
+.social a{width:46px;height:46px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center}
+.social .b{background:var(--mint)}.social .p{background:var(--pink)}
+.social svg,footer svg{width:24px;height:24px;fill:currentColor;stroke:none}
+
+/* Taped photographs */
+.polaroid{position:relative;background:#fff;padding:12px 12px 14px;box-shadow:0 3px 12px #0003}
+.polaroid::before,.polaroid::after{content:"";position:absolute;z-index:1;width:62px;height:20px;top:-9px;opacity:.8}
+.polaroid::before{left:-20px;rotate:-38deg;background:#b9c5ee}.polaroid::after{right:-20px;rotate:38deg;background:#eedb9c}
+.polaroid figcaption{font-weight:600;font-size:19px;line-height:1.2;text-align:center;margin-top:12px}
+/* Photo as a camera module with a detection box */
+.cam{background:var(--mint);border:2px solid var(--ink);border-radius:8px;padding:26px 18px 14px}
+.cam::before,.cam::after{content:"";position:absolute;top:8px;width:11px;height:11px;border-radius:50%;background:#fff;border:2px solid var(--ink)}.cam::before{left:10px}.cam::after{right:10px}
+.cam figcaption{font-weight:600;font-size:16px;text-align:center;margin-top:10px}
+.lens{display:block;position:relative;border:2px solid var(--ink);overflow:hidden}
+.lens img{aspect-ratio:4/5;object-fit:cover}
+.lens i{position:absolute;inset:12% 14% 8%;--b:linear-gradient(var(--pink) 0 0);background:var(--b) 0 0/22px 4px,var(--b) 0 0/4px 22px,var(--b) 100% 0/22px 4px,var(--b) 100% 0/4px 22px,var(--b) 0 100%/22px 4px,var(--b) 0 100%/4px 22px,var(--b) 100% 100%/22px 4px,var(--b) 100% 100%/4px 22px;background-repeat:no-repeat}
+.lens b{position:absolute;left:14%;top:calc(12% - 22px);background:var(--pink);font-size:14px;line-height:22px;padding:0 7px}
+.lens::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--pink);animation:scan 4s ease-in-out infinite alternate}
+@keyframes scan{to{transform:translateY(250px)}}
+
+/* Robot arm */
+.arm{text-align:center}
+.arm svg{display:block;width:100%;height:auto;touch-action:pan-y;overflow:visible}
+.arm .body{fill:#fff;stroke-width:3}.arm .body.y{fill:var(--yellow)}
+.arm .joint{fill:var(--yellow);stroke-width:3}.arm .joint.s{fill:#fff}.arm .pin{fill:var(--ink)}
+.arm .grip{stroke-width:5}.arm .thin,.arm .ground{stroke-width:1.5}
+.arm .reach{stroke:var(--blue);stroke-width:1.5;stroke-dasharray:3 7}.arm .cross{stroke:var(--orange);stroke-width:3}
+.arm figcaption span{display:block;font-size:16px;line-height:1.4;font-weight:600}
+.arm figcaption .touch{display:none}@media(hover:none){.arm figcaption .mouse{display:none}.arm figcaption .touch{display:block}}
+.arm output{display:block;font:700 14px/1 var(--mono);margin-top:10px;white-space:pre}
+
+/* Signal pulses along wires */
+.pulse{stroke:var(--orange)!important;stroke-width:5!important;stroke-dasharray:7 100;animation:pulse 2.6s linear infinite}
+.d2{animation-delay:-1.3s}
+@keyframes pulse{from{stroke-dashoffset:7}to{stroke-dashoffset:-100}}
+
+/* Gear train */
+.gears{margin-top:36px;display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:20px;align-items:center}.gears figcaption,.lidar figcaption{font-size:16px;margin-top:10px}
+.gears svg{display:block;width:100%;height:auto}
+.gear path:first-child{fill:var(--yellow)}.g2 path:first-child{fill:var(--mint)}.g3 path:first-child{fill:var(--pink)}
+.gear circle{fill:var(--paper)}.gear .hub{fill:var(--ink)}
+
+/* Conveyor */
+.belt{display:block;width:100%;height:210px;border-block:2px solid var(--ink);background:#fff}
+.belt .band{stroke-width:4}.belt .roll{animation:turn 2.4s linear infinite}.belt .roll circle{fill:var(--mint)}
+.q1{fill:var(--c1,#fff)}.q2{fill:var(--c2,#fff)}.q3{fill:var(--c3,#fff)}
+.seen{--c1:#ef4b45;--c2:var(--yellow);--c3:var(--green)}
+.move{animation:move 9s linear infinite}@keyframes move{to{transform:translateX(420px)}}@keyframes turn{to{transform:rotate(360deg)}}
+.belt .beam{fill:#ff5a9240;stroke:var(--pink);stroke-dasharray:5 7;animation:blink 1.5s ease-in-out infinite}
+
+/* Line-following robot */
+.track{display:block;width:100%;height:170px;border-block:2px solid var(--ink);background:#fff}
+.tape{stroke-width:15}
+
+/* Signal chain in each project */
+.chain{list-style:none;margin:24px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:12px 40px}
+.chain li{position:relative;display:grid;justify-items:center;gap:6px;font-size:15px;font-weight:600}
+.chain li+li::before{content:"";position:absolute;right:calc(100% + 5px);top:32px;width:24px;height:14px;background:currentColor;clip-path:polygon(0 38%,60% 38%,60% 0,100% 50%,60% 100%,60% 62%,0 62%);animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(5px)}}
+.chain .i{width:76px;height:76px;padding:9px;border:2px solid currentColor}
+.off *{animation-play-state:paused!important}   /* script.js pauses drawings that are off screen */
+
+/* ---------- ABOUT ---------- */
+.about{display:grid;grid-template-columns:1.15fr 1fr;gap:64px;align-items:start}
+.handwriting{background:#fff;padding:var(--handwriting-space);display:grid;justify-items:var(--handwriting-align);box-shadow:0 3px 12px #0003;position:relative;border-top:14px solid var(--blue)}
+.handwriting img{width:var(--handwriting-width);max-width:100%;height:auto}
+.handwriting .hand{font-size:clamp(25px,2.7vw,34px);--l:50px;line-height:var(--l);background:repeating-linear-gradient(#0000 0 calc(var(--l) - 1.500px),#b9c5ee calc(var(--l) - 1.500px) var(--l)) 0 -9px}
+.facts h3{margin:28px 0 8px}.facts h3:first-child{margin-top:0}.facts p+p{margin-top:12px}
+
+/* ---------- PROJECTS: stacked folders ---------- */
+.folder{--c:var(--ink);--t:#fff;position:relative;background:var(--c);color:var(--t);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:48px;padding:48px 48px 96px;margin-top:46px}
+.folder:first-of-type{margin-top:86px}.folder+.folder{margin-top:0}.folder:last-child{padding-bottom:52px}
+.folder.yellow{--c:var(--yellow);--t:var(--ink)}.folder.blue{--c:var(--blue)}.folder.mint{--c:var(--mint);--t:var(--ink)}
+.tab{position:absolute;bottom:calc(100% - 1px);left:calc(var(--tab)*25%);width:25%;min-width:150px;height:46px;display:grid;place-items:center;font:700 14px/1 var(--mono);background:var(--c);clip-path:polygon(0 100%,26px 0,calc(100% - 26px) 0,100% 100%)}
+.folder h3{font-size:clamp(26px,2.9vw,36px);line-height:1.12;letter-spacing:-.025em;margin-bottom:16px;text-wrap:balance}
+.folder h4{font-size:17px;font-weight:600;margin:22px 0 4px}
+.folder .todo{background:none;margin-top:8px}
+.tech{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.tech li{border:1.500px solid currentColor;padding:2px 11px;font-size:15px}
+.folder .tech .todo{margin:0;padding:2px 11px;border-style:dashed}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.links a{border:2px solid currentColor;padding:9px 16px;font-weight:600;text-decoration:none}
+.links a:not([href^="ADD-"]):hover{background:var(--t);color:var(--c)}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-content:start}
+.gallery .shot:first-child{grid-column:1/-1}
+.shot{display:block;border:3px solid #fff;background:#fff;cursor:zoom-in}
+.shot img{aspect-ratio:4/3;object-fit:cover}   /* crops to fit, never stretches; the viewer shows the full image */
+.folder :focus-visible{outline-color:currentColor}
+
+/* ---------- SKILLS ---------- */
+.bench{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-bottom:56px;padding:52px 40px 40px;border:2px solid var(--ink);border-radius:14px;background:
+  radial-gradient(circle at 24px 24px,#fff 8px,var(--ink) 8.5px 10.5px,#0000 11px),radial-gradient(circle at calc(100% - 24px) 24px,#fff 8px,var(--ink) 8.5px 10.5px,#0000 11px),radial-gradient(circle at 24px calc(100% - 24px),#fff 8px,var(--ink) 8.5px 10.5px,#0000 11px),radial-gradient(circle at calc(100% - 24px) calc(100% - 24px),#fff 8px,var(--ink) 8.5px 10.5px,#0000 11px),url(assets/images/pcb.svg),#58c596}   /* a circuit board with mounting holes */
+.bench svg{width:100%;height:auto}
+.bench text{font:600 18px var(--body);fill:var(--ink);stroke:none}
+.f{fill:#fff}.ink{fill:var(--ink)}.f.yellow,.yellow>.x{fill:var(--yellow)}.f.pink{fill:var(--pink)}.f.mint{fill:var(--mint)}.f.green{fill:var(--mint)}.f.blue{fill:#a9baf0}.f.ink{fill:#3a3733}
+.bench .w{stroke-width:2}.bench .thin{stroke-width:1.2}.bench .l{stroke:#fff}
+.wave,.ray{stroke:var(--blue);stroke-width:2}.ray{stroke-dasharray:2 6}
+.wave{animation:blink 2s ease-in-out infinite}.sweep{animation:blink 3s ease-in-out infinite}
+@keyframes blink{50%{opacity:.2}}
+.skills>div{display:grid;grid-template-columns:270px 1fr;gap:24px;align-items:start;padding:18px 0;border-top:2px solid var(--ink)}
+.skills dt{font-size:20px;font-weight:600;line-height:1.3;padding-top:6px}
+.skills ul{display:flex;flex-wrap:wrap;gap:10px}
+.skills li:not(.todo){background:var(--k);color:var(--kt,var(--ink));font-weight:600;padding:7px 18px;
+  -webkit-mask:radial-gradient(circle 4px at 0 50%,#0000 96%,#000) 0 0/51% 10px repeat-y,radial-gradient(circle 4px at 100% 50%,#0000 96%,#000) 100% 0/51% 10px repeat-y;
+  mask:radial-gradient(circle 4px at 0 50%,#0000 96%,#000) 0 0/51% 10px repeat-y,radial-gradient(circle 4px at 100% 50%,#0000 96%,#000) 100% 0/51% 10px repeat-y}
+.skills .todo{padding:7px 12px}
+.s-yellow{--k:var(--yellow)}.s-blue{--k:var(--blue);--kt:#fff}.s-pink{--k:var(--pink)}.s-green{--k:var(--green)}.s-ink{--k:var(--ink);--kt:#fff}
+
+/* ---------- EXPERIENCE, RESEARCH, ACHIEVEMENTS ---------- */
+.log li{display:grid;grid-template-columns:420px 1fr;gap:32px;align-items:center;padding:24px 0;border-top:2px solid var(--ink)}
+.log li.plain{grid-template-columns:1fr}
+.pics{display:grid;gap:14px}.pics.two{grid-template-columns:1fr 1fr}.pics.tall img{aspect-ratio:4/5}
+.log h3{font-size:26px;margin-bottom:12px}.log p+p{margin-top:8px}
+.log .shot{box-shadow:0 2px 8px #0003}
+#research{background:var(--ink);color:#fff}
+.lab{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center}
+.lidar canvas{display:block;width:100%;height:auto;border:2px solid #fff5}
+.research li{display:grid;grid-template-columns:104px 1fr;column-gap:22px;align-content:center;padding:14px 0}.research li+li{border-top:1px solid #fff4}
+.research svg{grid-row:1/3;width:104px;height:80px;background:var(--paper);padding:8px}
+.research h3{align-self:end}.research p{font-size:16px;line-height:1.5;color:#d8d5cf}
+.research .f.green{fill:var(--green)}.research .f.blue{fill:var(--mint)}.research .dash{stroke-dasharray:2 6}
+.certs{display:grid;grid-template-columns:repeat(3,1fr);gap:48px}
+.certs .todo{margin:10px auto 4px}
+.certs .shot{border:0}
+.about-cert{text-align:center;font-size:16px;line-height:1.4;margin-top:6px}
+
+/* ---------- CONTACT ---------- */
+footer{background:radial-gradient(ellipse 44% 70% at 50% 50%,var(--yellow) 70%,#f3c54500),url(assets/images/pcb.svg),var(--yellow);padding:88px var(--side) 40px;text-align:center}
+footer h2{justify-content:center;margin-bottom:18px}
+footer ul{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:30px 0 56px}
+footer li a{display:flex;gap:8px;align-items:center;min-height:50px;border:2px solid var(--ink);padding:10px 20px;font-weight:600;text-decoration:none;background:var(--yellow);white-space:pre-wrap}
+footer li a:not([href^="ADD-"]):hover{background:var(--ink);color:#fff}
+.end{font-size:15px}
+
+/* ---------- IMAGE VIEWER ---------- */
+dialog{border:0;padding:16px;background:#fff;max-width:min(94vw,1100px);max-height:94vh;text-align:center}
+dialog::backdrop{background:#171512e0}
+dialog img{width:auto;height:auto;max-width:100%;max-height:74vh;margin:auto}
+dialog p{font-size:17px;margin:12px 0}
+dialog div{display:flex;gap:8px;justify-content:center}
+dialog button{font:600 16px var(--body);color:var(--ink);background:#fff;border:2px solid var(--ink);padding:10px 16px;cursor:pointer}dialog button:hover{background:var(--yellow)}
+
+/* ---------- SMALLER SCREENS ---------- */
+@media(max-width:1180px){
+  .hero{grid-template-columns:230px minmax(0,360px);justify-content:center;gap:48px 90px;min-height:0}.intro{grid-column:1/-1;order:-1}
+}
+@media(max-width:1000px){
+  .menu{display:block}
+  #links{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;border-bottom:2px solid var(--ink)}
+  .open #links{display:flex}#links a:last-child{margin-left:0}
+  .nav{padding-inline:0}
+}
+@media(max-width:860px){
+  :root{--side:28px}
+  .about,.folder,.lab{grid-template-columns:minmax(0,1fr);gap:40px}
+  .folder{padding:36px 28px 88px}
+  .bench{grid-template-columns:1fr 1fr}.bench svg:last-child{grid-column:1/-1;max-width:360px;margin:auto}
+  .skills>div{grid-template-columns:1fr;gap:12px}
+  .log li{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media(max-width:600px){
+  :root{--side:18px}
+  section{padding-block:60px}h2{margin-bottom:28px;gap:12px}h2 .i{width:44px;height:44px}
+  .hero{grid-template-columns:minmax(0,1fr);justify-items:center;gap:44px;padding-top:36px}.cam{width:230px}.arm{width:100%}
+  h1{font-size:clamp(66px,22vw,108px);padding:24px 20px 14px}
+  .chip::before,.chip::after{width:12px}
+  .folder{padding:30px 18px 78px;margin-inline:calc(var(--side)*-1)}.tab{left:calc(var(--tab)*(100% - 150px)/3)}
+  .chain{gap:12px 30px}.chain .i{width:56px;height:56px;padding:6px}.chain li{font-size:14px}.chain li+li::before{top:22px;width:19px;height:12px}
+  .bench{grid-template-columns:1fr;padding:44px 18px 40px}.bench svg{max-width:340px;margin:auto}
+  .log li{grid-template-columns:minmax(0,1fr);gap:18px}
+  .gears{grid-template-columns:minmax(0,1fr)}
+  .hero{background:url(assets/images/pcb.svg) 0 700px repeat-x}footer{background:var(--yellow)}
+  .certs{grid-template-columns:1fr;gap:44px;padding-inline:14px}
+  .handwriting{--handwriting-space:20px}.handwriting .hand{--l:42px;background-position:0 -6px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.pulse{display:none}}

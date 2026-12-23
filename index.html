@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en" class="launch">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tanmay Kagwade, Robotics & AI Engineering Student</title>
+<meta name="description" content="Portfolio of Tanmay Kagwade, a B.Tech Robotics and Artificial Intelligence engineering student in Pune, India.">
+<meta property="og:title" content="Tanmay Kagwade, Robotics & AI Engineering Student">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<!--
+  HOW TO EDIT THIS PAGE
+  - Unfinished parts are hidden while the first line says class="launch". Delete that to see them while you edit.
+    When you finish one, also delete the word "draft" from its class.
+  - Everything still missing is marked class="todo" or href="ADD-...". Search the file for: todo  and  ADD-
+  - When you replace an href="ADD-..." with a real address, the link switches itself on.
+  - When you fill in a todo, delete the class="todo" as well, and the highlight goes away.
+  - Images: overwrite the file in assets/images/ with one of the same name. Nothing here changes.
+-->
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Icons and part symbols used more than once -->
+<svg hidden aria-hidden="true">
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M5 9h3.2v10H5zM6.6 4.2a1.9 1.9 0 1 1 0 3.8 1.9 1.9 0 0 1 0-3.8zM10.300 9h3v1.400c.5-.9 1.600-1.700 3.200-1.700 3 0 3.700 2 3.700 4.600V19H17v-5c0-1.300 0-2.700-1.700-2.700s-1.900 1.300-1.900 2.600V19h-3.100z"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 2.500a9.700 9.700 0 0 0-3.100 18.900c.5.1.7-.2.7-.5v-1.700c-2.700.6-3.300-1.300-3.300-1.300-.4-1.100-1.100-1.400-1.100-1.400-.9-.6.1-.6.1-.6 1 .1 1.500 1 1.500 1 .9 1.500 2.300 1.100 2.800.8.100-.6.3-1.100.6-1.300-2.200-.3-4.400-1.100-4.400-4.800 0-1.100.4-1.900 1-2.600-.1-.3-.4-1.300.1-2.600 0 0 .8-.3 2.700 1a9.300 9.300 0 0 1 4.900 0c1.800-1.300 2.700-1 2.700-1 .5 1.300.2 2.300.1 2.600.6.700 1 1.500 1 2.600 0 3.700-2.300 4.500-4.400 4.800.3.3.7.9.7 1.800v2.700c0 .3.200.6.7.5A9.700 9.700 0 0 0 12 2.500z"/></symbol>
+  <symbol id="p-camera" viewBox="0 0 64 64"><path d="M8 20h12l5-8h14l5 8h12v32H8z"/><circle cx="32" cy="35" r="10"/><circle cx="32" cy="35" r="3"/></symbol>
+  <symbol id="p-chip" viewBox="0 0 64 64"><rect x="16" y="16" width="32" height="32"/><rect x="25" y="25" width="14" height="14"/><path d="M24 16V7M32 16V7M40 16V7M24 57v-9M32 57v-9M40 57v-9M16 24H7M16 32H7M16 40H7M57 24h-9M57 32h-9M57 40h-9"/></symbol>
+  <symbol id="p-arm" viewBox="0 0 64 64"><path d="M8 57h24M13 57l3-11h8l3 11M22 37l12-16M41 17l11 7M52 24v8M46 32h12M46 32v9M58 32v9"/><circle cx="20" cy="41" r="5"/><circle cx="37" cy="17" r="5"/></symbol>
+  <symbol id="p-joint" viewBox="0 0 64 64"><circle cx="32" cy="32" r="9"/><circle cx="32" cy="32" r="2"/><path d="M39 26L56 12M25 38L8 52M50 34a18 18 0 0 1-14 16M42 52l-6-2 3-6"/></symbol>
+  <symbol id="p-axes" viewBox="0 0 64 64"><path d="M26 40V10M20 17l6-7 6 7M26 40h30M49 34l7 6-7 6M26 40L10 56M10 47v9h9"/></symbol>
+  <symbol id="p-wave" viewBox="0 0 64 64"><rect x="7" y="20" width="22" height="24"/><circle cx="18" cy="32" r="6"/><path d="M36 24q6 8 0 16M43 19q10 13 0 26M50 14q14 18 0 36"/></symbol>
+  <symbol id="p-net" viewBox="0 0 64 64"><path d="M13 18L32 12M13 18L32 32M13 18L32 52M13 46L32 12M13 46L32 32M13 46L32 52M32 12L51 32M32 32H51M32 52L51 32"/><circle cx="12" cy="18" r="5"/><circle cx="12" cy="46" r="5"/><circle cx="32" cy="11" r="5"/><circle cx="32" cy="32" r="5"/><circle cx="32" cy="53" r="5"/><circle cx="52" cy="32" r="5"/></symbol>
+  <symbol id="p-bin" viewBox="0 0 64 64"><path d="M15 24h34l-5 33H20zM26 32l2 18M38 32l-2 18M12 17l38-9"/></symbol>
+  <symbol id="p-wheel" viewBox="0 0 64 64"><rect x="16" y="18" width="32" height="28" rx="5"/><path d="M20 11h10M34 11h10M20 53h10M34 53h10M48 27h6v10h-6M24 28h10v8H24z" /></symbol>
+  <symbol id="p-signal" viewBox="0 0 64 64"><path d="M32 57V32M22 57h20M23 40a13 13 0 0 1 0-18M41 40a13 13 0 0 0 0-18M16 47a23 23 0 0 1 0-32M48 47a23 23 0 0 0 0-32"/><circle cx="32" cy="31" r="3"/></symbol>
+  <symbol id="p-grip" viewBox="0 0 64 64"><path d="M32 6v12M18 18h28v8H18zM20 26v14l8 9M44 26v14l-8 9"/><rect x="26" y="34" width="12" height="12"/></symbol>
+</svg>
+
+<div class="paper">
+
+<header class="nav">
+  <a class="brand" href="#home" aria-label="Back to top">TK</a>
+  <button class="menu" aria-expanded="false" aria-controls="links">Menu</button>
+  <nav id="links" aria-label="Main">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#research">Research</a>
+    <a href="#achievements">Achievements</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+
+<!-- ============ HOME ============ -->
+<section id="home" class="hero">
+  <svg class="wires" aria-hidden="true"></svg>  <!-- script.js wires photo, chip and arm together -->
+  <!-- PROFILE PHOTO: overwrite assets/images/profile/tanmay-kagwade.jpg (portrait, about 800 x 1000) -->
+  <figure class="cam">
+    <span class="lens">
+    <img src="assets/images/profile/tanmay-kagwade.jpg" width="480" height="600" alt="Tanmay Kagwade, arms folded, in a black jacket and glasses">
+    <i></i><b>Tanmay</b></span>
+    <figcaption>Camera</figcaption>
+  </figure>
+
+  <div class="intro">
+    <p class="hello">Hi, my name is</p>
+    <div class="chip"><h1><span>TANMAY</span> <span>KAGWADE</span></h1></div>
+    <p class="notes"><span class="note y">Pune, India</span><span class="note m">third-year engineering</span></p>
+    <p class="role">Robotics & Artificial Intelligence Engineering Student</p>
+    <p class="lead">I connect code to machines, from camera-guided industrial arms to Arduino robots that drive themselves.</p>
+    <p class="actions">
+      <!-- RESUME: overwrite assets/documents/resume.pdf -->
+      <a class="btn dark" href="#projects">See projects</a>
+      <a class="btn draft" href="assets/documents/resume.pdf" download="Tanmay-Kagwade-Resume.pdf">Download resume</a>
+    </p>
+    <p class="social">
+      <a class="b" href="https://www.linkedin.com/in/tanmay-kagwade-4a8587313/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg><use href="#i-linkedin"/></svg></a>
+      <a class="p" href="https://github.com/MiTanmay" target="_blank" rel="noopener" aria-label="GitHub"><svg><use href="#i-github"/></svg></a>
+    </p>
+  </div>
+
+  <!-- Two-link arm. script.js solves its joint angles so the gripper follows the pointer. -->
+  <figure class="arm">
+    <svg id="arm" viewBox="0 0 400 440" role="img" aria-label="Line drawing of a robot arm whose gripper follows the pointer">
+      <path class="reach" d="M12 392A212 212 0 1 1 388 392"/>
+      <path class="ground" d="M40 404H360M60 404l-12 14M100 404l-12 14M140 404l-12 14M180 404l-12 14M220 404l-12 14M260 404l-12 14M300 404l-12 14M340 404l-12 14"/>
+      <path class="body" d="M150 404v-18h100v18zM164 386l8-62h56l8 62z"/>
+      <g id="l1" transform="translate(200 306) rotate(-118)"><path class="body" d="M0-24L120-15V15L0 24z"/><path class="thin" d="M22-10L98-6M22 10L98 6"/></g>
+      <g id="l2" transform="translate(143.700 200) rotate(-20)"><path class="body y" d="M0-17L104-10V10L0 17z"/></g>
+      <g id="tool" transform="translate(241.400 164.400)"><path class="body" d="M-9 0h18v20H-9zM-20 20h40v9h-40z"/><path class="grip" d="M-17 29v18l7 6M17 29v18l-7 6"/><circle class="joint s" r="11"/></g>
+      <g id="j2" transform="translate(143.700 200)"><circle class="joint" r="20"/><circle class="pin" r="6"/></g>
+      <circle class="joint" cx="200" cy="306" r="28"/><circle class="pin" cx="200" cy="306" r="8"/>
+      <g id="target" transform="translate(241.400 218)"><path class="cross" d="M-13 0H13M0-13V13"/></g>
+    </svg>
+    <figcaption><span class="mouse">Move your cursor. The arm solves its joint angles to reach it.</span><span class="touch">Tap or drag here. The arm solves its joint angles to reach you.</span>
+      <output id="angles">θ1 118.0°  θ2 -98.0°</output></figcaption>
+  </figure>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section id="about">
+  <h2><svg class="i" viewBox="0 0 64 64" aria-hidden="true"><use href="#p-joint"/></svg>About</h2>
+  <div class="about">
+    <div class="left">
+    <!--
+      HANDWRITTEN INTRODUCTION
+      The text below is set in your own handwriting font (Kagwade Hand).
+      To use a scanned note instead, overwrite
+          assets/images/handwriting/introduction.png
+      with your scan. The page notices and shows the scan in place of the text. For a JPG or SVG,
+      also change the file name in the src below. Size and position are at the top of style.css.
+    -->
+    <figure class="handwriting">
+      <img src="assets/images/handwriting/introduction.png" alt="Handwritten introduction by Tanmay Kagwade" hidden>
+      <div class="hand">
+        <p>Hi, I'm Tanmay. I study Robotics and Artificial Intelligence in Pune.</p>
+        <p>The part I enjoy most is when code leaves the screen and something real moves. That's what I'm learning to build, one robot at a time.</p>
+      </div>
+    </figure>
+
+    <!-- Gear train: turns as the page scrolls, at the true ratio of its teeth -->
+    <figure class="gears"><svg viewBox="0 0 500 262" role="img" aria-label="Three meshing gears driving a robot joint"><g transform="translate(90.0 150.0)"><g class="gear g1" data-teeth="12"><path d="M49.3 -8.3L67.8 -5.7L67.8 5.7L49.3 8.3L46.9 17.4L61.5 29.0L55.8 38.8L38.5 31.9L31.9 38.5L38.8 55.8L29.0 61.5L17.4 46.9L8.3 49.3L5.7 67.8L-5.7 67.8L-8.3 49.3L-17.4 46.9L-29.0 61.5L-38.8 55.8L-31.9 38.5L-38.5 31.9L-55.8 38.8L-61.5 29.0L-46.9 17.4L-49.3 8.3L-67.8 5.7L-67.8 -5.7L-49.3 -8.3L-46.9 -17.4L-61.5 -29.0L-55.8 -38.8L-38.5 -31.9L-31.9 -38.5L-38.8 -55.8L-29.0 -61.5L-17.4 -46.9L-8.3 -49.3L-5.7 -67.8L5.7 -67.8L8.3 -49.3L17.4 -46.9L29.0 -61.5L38.8 -55.8L31.9 -38.5L38.5 -31.9L55.8 -38.8L61.5 -29.0L46.9 -17.4Z"/><circle r="37"/><path d="M0 -37V37M-37 0H37"/><circle class="hub" r="14"/></g></g><g transform="translate(244.5 108.6)"><g class="gear g2" data-teeth="20"><path d="M89.5 -9.0L107.9 -5.4L107.9 5.4L89.5 9.0L88.0 19.1L104.3 28.2L100.9 38.5L82.4 36.3L77.8 45.3L90.5 59.0L84.1 67.8L67.1 59.9L59.9 67.1L67.8 84.1L59.0 90.5L45.3 77.8L36.3 82.4L38.5 100.9L28.2 104.3L19.1 88.0L9.0 89.5L5.4 107.9L-5.4 107.9L-9.0 89.5L-19.1 88.0L-28.2 104.3L-38.5 100.9L-36.3 82.4L-45.3 77.8L-59.0 90.5L-67.8 84.1L-59.9 67.1L-67.1 59.9L-84.1 67.8L-90.5 59.0L-77.8 45.3L-82.4 36.3L-100.9 38.5L-104.3 28.2L-88.0 19.1L-89.5 9.0L-107.9 5.4L-107.9 -5.4L-89.5 -9.0L-88.0 -19.1L-104.3 -28.2L-100.9 -38.5L-82.4 -36.3L-77.8 -45.3L-90.5 -59.0L-84.1 -67.8L-67.1 -59.9L-59.9 -67.1L-67.8 -84.1L-59.0 -90.5L-45.3 -77.8L-36.3 -82.4L-38.5 -100.9L-28.2 -104.3L-19.1 -88.0L-9.0 -89.5L-5.4 -107.9L5.4 -107.9L9.0 -89.5L19.1 -88.0L28.2 -104.3L38.5 -100.9L36.3 -82.4L45.3 -77.8L59.0 -90.5L67.8 -84.1L59.9 -67.1L67.1 -59.9L84.1 -67.8L90.5 -59.0L77.8 -45.3L82.4 -36.3L100.9 -38.5L104.3 -28.2L88.0 -19.1Z"/><circle r="62"/><path d="M0 -62V62M-62 0H62"/><circle class="hub" r="24"/></g></g><g transform="translate(404.3 166.7)"><g class="gear g3" data-teeth="14"><path d="M59.4 -8.6L77.8 -5.6L77.8 5.6L59.4 8.6L57.2 18.0L72.5 28.7L67.7 38.8L49.8 33.5L43.7 41.1L52.9 57.3L44.1 64.3L30.3 51.8L21.6 56.0L22.8 74.6L11.9 77.1L4.8 59.8L-4.8 59.8L-11.9 77.1L-22.8 74.6L-21.6 56.0L-30.3 51.8L-44.1 64.3L-52.9 57.3L-43.7 41.1L-49.8 33.5L-67.7 38.8L-72.5 28.7L-57.2 18.0L-59.4 8.6L-77.8 5.6L-77.8 -5.6L-59.4 -8.6L-57.2 -18.0L-72.5 -28.7L-67.7 -38.8L-49.8 -33.5L-43.7 -41.1L-52.9 -57.3L-44.1 -64.3L-30.3 -51.8L-21.6 -56.0L-22.8 -74.6L-11.9 -77.1L-4.8 -59.8L4.8 -59.8L11.9 -77.1L22.8 -74.6L21.6 -56.0L30.3 -51.8L44.1 -64.3L52.9 -57.3L43.7 -41.1L49.8 -33.5L67.7 -38.8L72.5 -28.7L57.2 -18.0Z"/><circle r="43"/><path d="M0 -43V43M-43 0H43"/><circle class="hub" r="17"/></g></g></svg>
+      <figcaption>Motor (12 teeth), gearbox (20), joint (14). Scroll to drive it.</figcaption></figure>
+    </div>
+
+    <div class="facts">
+      <h3>Education</h3>
+      <p><strong>B.Tech, Robotics and Artificial Intelligence</strong><br>Marathwada Mitra Mandal's Institute of Technology, Lohgaon, Pune<br>Third year</p>
+      <p>Coursework: Robot Modelling and Simulation, Dynamics and Control of Robotic Systems, Design of Robot Elements, Advances in Robotics and AI.</p>
+      <p class="todo">Add: start and graduation years, and earlier education</p>
+
+      <h3>Technical interests</h3>
+      <p>Robot arms and how to command them directly from code, vision-guided manipulation, kinematics, and small autonomous robots.</p>
+
+      <h3>How I work</h3>
+      <!-- ENGINEERING PHILOSOPHY: a draft based on how you ran the RV-8CRL project. Put it in your own words. -->
+      <p>Get the simplest version of the link working and study it, then replace it piece by piece with something better.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Conveyor: cubes pass under a camera, which reads their colour. Same idea as the RV-8CRL sorting routine. -->
+<svg class="belt live" viewBox="0 0 1200 210" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Conveyor belt carrying cubes under a camera that identifies them as red, yellow or green">
+  <defs><g id="cubes"><g transform="translate(-420 0)"><path class="q1" d="M0 0h54v54H0z"/><path d="M0 0l12-12h54l-12 12zM54 0l12-12v54l-12 12z" class="q1"/></g><g transform="translate(-280 0)"><path class="q2" d="M0 0h54v54H0z"/><path d="M0 0l12-12h54l-12 12zM54 0l12-12v54l-12 12z" class="q2"/></g><g transform="translate(-140 0)"><path class="q3" d="M0 0h54v54H0z"/><path d="M0 0l12-12h54l-12 12zM54 0l12-12v54l-12 12z" class="q3"/></g><g transform="translate(0 0)"><path class="q1" d="M0 0h54v54H0z"/><path d="M0 0l12-12h54l-12 12zM54 0l12-12v54l-12 12z" class="q1"/></g><g transform="translate(140 0)"><path class="q2" d="M0 0h54v54H0z"/><path d="M0 0l12-12h54l-12 12zM54 0l12-12v54l-12 12z" class="q2"/></g><g transform="translate(280 0)"><path class="q3" d="M0 0h54v54H0z"/><path d="M0 0l12-12h54l-12 12zM54 0l12-12v54l-12 12z" class="q3"/></g><g transform="translate(420 0)"><path class="q1" d="M0 0h54v54H0z"/><path d="M0 0l12-12h54l-12 12zM54 0l12-12v54l-12 12z" class="q1"/></g><g transform="translate(560 0)"><path class="q2" d="M0 0h54v54H0z"/><path d="M0 0l12-12h54l-12 12zM54 0l12-12v54l-12 12z" class="q2"/></g><g transform="translate(700 0)"><path class="q3" d="M0 0h54v54H0z"/><path d="M0 0l12-12h54l-12 12zM54 0l12-12v54l-12 12z" class="q3"/></g><g transform="translate(840 0)"><path class="q1" d="M0 0h54v54H0z"/><path d="M0 0l12-12h54l-12 12zM54 0l12-12v54l-12 12z" class="q1"/></g><g transform="translate(980 0)"><path class="q2" d="M0 0h54v54H0z"/><path d="M0 0l12-12h54l-12 12zM54 0l12-12v54l-12 12z" class="q2"/></g><g transform="translate(1120 0)"><path class="q3" d="M0 0h54v54H0z"/><path d="M0 0l12-12h54l-12 12zM54 0l12-12v54l-12 12z" class="q3"/></g><g transform="translate(1260 0)"><path class="q1" d="M0 0h54v54H0z"/><path d="M0 0l12-12h54l-12 12zM54 0l12-12v54l-12 12z" class="q1"/></g></g><clipPath id="before"><path d="M0 0H600V210H0z"/></clipPath><clipPath id="after"><path d="M600 0H1200V210H600z"/></clipPath></defs>
+  <path class="beam" d="M600 58L530 152H670z"/>
+  <g clip-path="url(#before)"><g transform="translate(0 98)"><use class="move" href="#cubes"/></g></g>
+  <g clip-path="url(#after)" class="seen"><g transform="translate(0 98)"><use class="move" href="#cubes"/></g></g>
+  <path class="band" d="M-10 152H1210M-10 181H1210"/><g transform="translate(20 166)"><g class="roll"><circle r="14"/><path d="M-14 0H14"/></g></g><g transform="translate(78 166)"><g class="roll"><circle r="14"/><path d="M-14 0H14"/></g></g><g transform="translate(136 166)"><g class="roll"><circle r="14"/><path d="M-14 0H14"/></g></g><g transform="translate(194 166)"><g class="roll"><circle r="14"/><path d="M-14 0H14"/></g></g><g transform="translate(252 166)"><g class="roll"><circle r="14"/><path d="M-14 0H14"/></g></g><g transform="translate(310 166)"><g class="roll"><circle r="14"/><path d="M-14 0H14"/></g></g><g transform="translate(368 166)"><g class="roll"><circle r="14"/><path d="M-14 0H14"/></g></g><g transform="translate(426 166)"><g class="roll"><circle r="14"/><path d="M-14 0H14"/></g></g><g transform="translate(484 166)"><g class="roll"><circle r="14"/><path d="M-14 0H14"/></g></g><g transform="translate(542 166)"><g class="roll"><circle r="14"/><path d="M-14 0H14"/></g></g><g transform="translate(600 166)"><g class="roll"><circle r="14"/><path d="M-14 0H14"/></g></g><g transform="translate(658 166)"><g class="roll"><circle r="14"/><path d="M-14 0H14"/></g></g><g transform="translate(716 166)"><g class="roll"><circle r="14"/><path d="M-14 0H14"/></g></g><g transform="translate(774 166)"><g class="roll"><circle r="14"/><path d="M-14 0H14"/></g></g><g transform="translate(832 166)"><g class="roll"><circle r="14"/><path d="M-14 0H14"/></g></g><g transform="translate(890 166)"><g class="roll"><circle r="14"/><path d="M-14 0H14"/></g></g><g transform="translate(948 166)"><g class="roll"><circle r="14"/><path d="M-14 0H14"/></g></g><g transform="translate(1006 166)"><g class="roll"><circle r="14"/><path d="M-14 0H14"/></g></g><g transform="translate(1064 166)"><g class="roll"><circle r="14"/><path d="M-14 0H14"/></g></g><g transform="translate(1122 166)"><g class="roll"><circle r="14"/><path d="M-14 0H14"/></g></g><g transform="translate(1180 166)"><g class="roll"><circle r="14"/><path d="M-14 0H14"/></g></g>
+  <path class="f" d="M520 0v20h160V0M566 20h68v34h-68z"/><circle class="f pink" cx="600" cy="54" r="13"/><circle class="ink" cx="600" cy="54" r="5"/>
+</svg>
+
+<!-- ============ PROJECTS ============
+  To add a project, copy one whole <article class="folder ..."> ... </article> block.
+  Colours: ink, yellow, blue, mint.   Tab position: style="--tab: 0" to 3.
+  To add a photo, copy one <a class="shot"> line inside the gallery and change the file name, alt and caption.
+-->
+<section id="projects">
+  <h2><svg class="i" viewBox="0 0 64 64" aria-hidden="true"><use href="#p-arm"/></svg>Projects</h2>
+
+  <article class="folder ink" style="--tab:0">
+    <p class="tab">RV-8CRL</p>
+    <div class="info">
+      <h3>Mitsubishi RV-8CRL Vision-Based Robotic Teleoperation</h3>
+      <p>Python controls a Mitsubishi RV-8CRL industrial arm over the network. A camera tracks a hand and the robot follows its position. The aim is a direct link from Python to the CR800 controller, without RT ToolBox3 running in the loop.</p>
+      <ol class="chain" aria-label="How it works, step by step"><li><svg class="i" viewBox="0 0 64 64" aria-hidden="true"><use href="#p-camera"/></svg><span>Camera</span></li><li><svg class="i" viewBox="0 0 64 64" aria-hidden="true"><use href="#p-chip"/></svg><span>Python</span></li><li><svg class="i" viewBox="0 0 64 64" aria-hidden="true"><use href="#p-axes"/></svg><span>x, y, z</span></li><li><svg class="i" viewBox="0 0 64 64" aria-hidden="true"><use href="#p-arm"/></svg><span>RV-8CRL</span></li></ol>
+      <h4>My contribution</h4>
+      <p>Built the hand-tracking stream that sends coordinates to the robot, and a pick-and-place routine that sorts red, yellow and green objects by colour. RT ToolBox3 served as a bridge for studying how the controller communicates.</p>
+      <h4>Technologies</h4>
+      <ul class="tech"><li>Python</li><li>OpenCV</li><li>MediaPipe</li><li>MELFA BASIC</li><li>TCP sockets</li><li>RT ToolBox3</li></ul>
+      <p class="links draft"><a href="ADD-GITHUB-LINK" target="_blank" rel="noopener">GitHub repository</a><a href="ADD-VIDEO-LINK" target="_blank" rel="noopener">Demo video</a></p>
+    </div>
+    <div class="gallery">
+      <a class="shot" href="assets/images/projects/rv-8crl-01-overview.jpg"><img loading="lazy" width="1200" height="900" src="assets/images/projects/rv-8crl-01-overview.jpg" alt="Sketch: a camera tracks a hand and a robot arm follows it" data-caption="How the system works (illustration)"></a>
+      <a class="shot draft" href="assets/images/projects/rv-8crl-02-setup.jpg"><img loading="lazy" width="1200" height="900" src="assets/images/projects/rv-8crl-02-setup.jpg" alt="Placeholder for a photo of the robot and camera setup" data-caption="Photo to add: robot and camera setup"></a>
+      <a class="shot draft" href="assets/images/projects/rv-8crl-03-colour-sorting.jpg"><img loading="lazy" width="1200" height="900" src="assets/images/projects/rv-8crl-03-colour-sorting.jpg" alt="Placeholder for a photo of colour sorting" data-caption="Photo to add: colour sorting"></a>
+    </div>
+  </article>
+
+  <article class="folder yellow" style="--tab:1">
+    <p class="tab">RoboAnalyzer</p>
+    <div class="info">
+      <h3>RoboAnalyzer Forward Kinematics C# Add-in</h3>
+      <p>An add-in written in C# that works with RoboAnalyzer on forward kinematics: finding where a robot's end effector is from its joint values.</p>
+      <p class="todo">Add: what the add-in does for the user, in a sentence or two</p>
+      <ol class="chain" aria-label="How it works, step by step"><li><svg class="i" viewBox="0 0 64 64" aria-hidden="true"><use href="#p-joint"/></svg><span>Joint angles</span></li><li><svg class="i" viewBox="0 0 64 64" aria-hidden="true"><use href="#p-axes"/></svg><span>Transforms</span></li><li><svg class="i" viewBox="0 0 64 64" aria-hidden="true"><use href="#p-arm"/></svg><span>Tool pose</span></li></ol>
+      <h4 class="draft">My contribution</h4>
+      <p class="todo">Add: what you built yourself</p>
+      <h4>Technologies</h4>
+      <ul class="tech"><li>C#</li><li>RoboAnalyzer</li></ul>
+      <p class="links draft"><a href="ADD-GITHUB-LINK" target="_blank" rel="noopener">GitHub repository</a><a href="ADD-VIDEO-LINK" target="_blank" rel="noopener">Demo video</a></p>
+    </div>
+    <div class="gallery">
+      <a class="shot" href="assets/images/projects/roboanalyzer-01-overview.jpg"><img loading="lazy" width="1200" height="900" src="assets/images/projects/roboanalyzer-01-overview.jpg" alt="Sketch: coordinate frames along a robot arm, from base to end effector" data-caption="Forward kinematics, frame by frame (illustration)"></a>
+      <a class="shot draft" href="assets/images/projects/roboanalyzer-02-interface.jpg"><img loading="lazy" width="1200" height="900" src="assets/images/projects/roboanalyzer-02-interface.jpg" alt="Placeholder for a screenshot of the add-in" data-caption="Screenshot to add: add-in window"></a>
+      <a class="shot draft" href="assets/images/projects/roboanalyzer-03-result.jpg"><img loading="lazy" width="1200" height="900" src="assets/images/projects/roboanalyzer-03-result.jpg" alt="Placeholder for a screenshot of a result" data-caption="Screenshot to add: a computed result"></a>
+    </div>
+  </article>
+
+  <article class="folder blue" style="--tab:2">
+    <p class="tab">Smart Dustbin</p>
+    <div class="info">
+      <h3>Edge Impulse Smart Dustbin</h3>
+      <p>A dustbin that uses a machine learning model built with Edge Impulse, a platform for running small models on embedded devices.</p>
+      <p class="todo">Add: what it senses, what it decides, and what the bin then does</p>
+      <ol class="chain" aria-label="How it works, step by step"><li><svg class="i" viewBox="0 0 64 64" aria-hidden="true"><use href="#p-wave"/></svg><span>Sensor</span></li><li><svg class="i" viewBox="0 0 64 64" aria-hidden="true"><use href="#p-net"/></svg><span>Model</span></li><li><svg class="i" viewBox="0 0 64 64" aria-hidden="true"><use href="#p-bin"/></svg><span>Bin</span></li></ol>
+      <h4 class="draft">My contribution</h4>
+      <p class="todo">Add: what you built yourself</p>
+      <h4>Technologies</h4>
+      <ul class="tech"><li>Edge Impulse</li><li class="todo">Add: board and sensors</li></ul>
+      <p class="links draft"><a href="ADD-GITHUB-LINK" target="_blank" rel="noopener">GitHub repository</a><a href="ADD-VIDEO-LINK" target="_blank" rel="noopener">Demo video</a></p>
+    </div>
+    <div class="gallery">
+      <a class="shot" href="assets/images/projects/smart-dustbin-02-prototype.jpg"><img loading="lazy" width="720" height="1165" src="assets/images/projects/smart-dustbin-02-prototype.jpg" alt="Tanmay sitting on the floor wiring an LED strip around the inside rim of a teal dustbin" data-caption="Wiring the bin, October 2025" style="object-position:50% 12%"></a>
+      <a class="shot" href="assets/images/projects/smart-dustbin-03-electronics.jpg"><img loading="lazy" width="720" height="1205" src="assets/images/projects/smart-dustbin-03-electronics.jpg" alt="The LED strip lit inside the bin, with a development board and power bank beside it" data-caption="First light, with the board on the floor beside it" style="object-position:50% 52%"></a>
+      <a class="shot" href="assets/images/projects/smart-dustbin-01-overview.jpg"><img loading="lazy" width="1200" height="900" src="assets/images/projects/smart-dustbin-01-overview.jpg" alt="Sketch: a sensor feeds a small neural network that controls a bin" data-caption="Sense, classify, act (illustration)"></a>
+    </div>
+  </article>
+
+  <article class="folder mint" style="--tab:3">
+    <p class="tab">Mobile Robots</p>
+    <div class="info">
+      <h3>Arduino Autonomous Mobile Robots</h3>
+      <p>Small wheeled robots that run on Arduino and find their own way without a remote.</p>
+      <p class="todo">Add: which robots you built and what each one does</p>
+      <ol class="chain" aria-label="How it works, step by step"><li><svg class="i" viewBox="0 0 64 64" aria-hidden="true"><use href="#p-wave"/></svg><span>Sensors</span></li><li><svg class="i" viewBox="0 0 64 64" aria-hidden="true"><use href="#p-chip"/></svg><span>Arduino</span></li><li><svg class="i" viewBox="0 0 64 64" aria-hidden="true"><use href="#p-wheel"/></svg><span>Motors</span></li></ol>
+      <h4 class="draft">My contribution</h4>
+      <p class="todo">Add: what you built yourself</p>
+      <h4>Technologies</h4>
+      <ul class="tech"><li>Arduino</li><li class="todo">Add: sensors and motor driver</li></ul>
+      <p class="links draft"><a href="ADD-GITHUB-LINK" target="_blank" rel="noopener">GitHub repository</a><a href="ADD-VIDEO-LINK" target="_blank" rel="noopener">Demo video</a></p>
+    </div>
+    <div class="gallery">
+      <a class="shot" href="assets/images/projects/mobile-robots-01-overview.jpg"><img loading="lazy" width="1200" height="900" src="assets/images/projects/mobile-robots-01-overview.jpg" alt="Sketch: top view of a two-wheeled robot steering around an obstacle" data-caption="Finding a way around (illustration)"></a>
+      <a class="shot draft" href="assets/images/projects/mobile-robots-02-robot.jpg"><img loading="lazy" width="1200" height="900" src="assets/images/projects/mobile-robots-02-robot.jpg" alt="Placeholder for a photo of a robot" data-caption="Photo to add: the robot"></a>
+      <a class="shot draft" href="assets/images/projects/mobile-robots-03-test-run.jpg"><img loading="lazy" width="1200" height="900" src="assets/images/projects/mobile-robots-03-test-run.jpg" alt="Placeholder for a photo of a test run" data-caption="Photo to add: a test run"></a>
+    </div>
+  </article>
+</section>
+
+<!-- ============ SKILLS ============ add or remove <li> items freely -->
+<section id="skills">
+  <h2><svg class="i" viewBox="0 0 64 64" aria-hidden="true"><use href="#p-chip"/></svg>Technical skills</h2>
+
+  <!-- Bench sketches: decoration, not a skills claim -->
+  <div class="bench live" aria-hidden="true">
+    <svg viewBox="0 0 360 300">
+      <path class="w" d="M106 92V130H130V176M126 92V120H146V176M262 84V140H190V176M278 84V150H206V176"/><path pathLength="100" class="pulse" d="M106 92V130H130V176"/><path pathLength="100" class="pulse d2" d="M278 84V150H206V176"/>
+      <path class="wave" d="M64 22q8-9 16 0M56 14q16-17 32 0M124 22q8-9 16 0M116 14q16-17 32 0"/>
+      <rect class="f mint" x="48" y="30" width="108" height="62" rx="4"/><circle class="f" cx="76" cy="58" r="20"/><circle class="f" cx="128" cy="58" r="20"/><circle cx="76" cy="58" r="12"/><circle cx="128" cy="58" r="12"/>
+      <rect class="f" x="238" y="40" width="64" height="44" rx="4"/><circle class="ink" cx="256" cy="38" r="8"/><circle class="f" cx="284" cy="38" r="8"/>
+      <path class="f blue" d="M80 176H262l12 12v88H80z"/><rect class="f" x="64" y="192" width="38" height="28"/><rect class="ink" x="66" y="242" width="32" height="22"/><rect class="ink" x="160" y="226" width="86" height="18"/><path class="ink" d="M118 176h96v8h-96zM160 268h88v8h-88z"/><circle class="f" cx="126" cy="214" r="8"/>
+      <text x="0" y="116">ultrasonic</text><text x="312" y="70">IR</text><text x="284" y="240">Arduino</text>
+    </svg>
+    <svg viewBox="0 0 360 300">
+      <path class="w" d="M84 96V140H150V170M100 96V128H166V170M264 104V140H206V170M250 104V128H190V170"/><path pathLength="100" class="pulse" d="M100 96V128H166V170"/><path pathLength="100" class="pulse d2" d="M264 104V140H206V170"/>
+      <rect class="f yellow" x="58" y="42" width="66" height="54" rx="4"/><rect class="ink" x="80" y="56" width="20" height="20"/><path d="M136 80V50M136 80H164M136 80L122 92M132 55l4-6 4 6M159 76l6 4-6 4"/>
+      <path class="f" d="M216 60h84v44h-84z"/><ellipse class="f" cx="258" cy="58" rx="42" ry="14"/><path class="ink" d="M226 74h64v12h-64z"/><g class="sweep"><path class="ray" d="M258 58L340 26M258 58L346 58M258 58L176 26M258 58L170 58"/></g>
+      <rect class="f ink" x="126" y="170" width="104" height="112" rx="4"/><rect class="f" x="142" y="194" width="72" height="50"/><path class="l" d="M142 186h12v-8h12v8h12v-8h12v8h12v-8h12"/><rect class="f" x="166" y="268" width="24" height="16"/><path d="M126 190h-8M126 206h-8M126 222h-8M126 238h-8M126 254h-8M230 190h8M230 206h8M230 222h8M230 238h8M230 254h8"/>
+      <text x="66" y="32">IMU</text><text x="230" y="30">LiDAR</text><text x="250" y="240">ESP32</text>
+    </svg>
+    <svg viewBox="0 0 360 314">
+      <path class="w" d="M84 104V140H112V176M96 104V130H124V176M178 176V142H222V123"/><path pathLength="100" class="pulse" d="M96 104V130H124V176"/><path pathLength="100" class="pulse d2" d="M178 176V142H222V110"/>
+      <rect class="f" x="56" y="44" width="66" height="60" rx="4"/><circle class="f pink" cx="89" cy="74" r="20"/><circle class="ink" cx="89" cy="74" r="9"/>
+      <path class="thin" d="M222 50L272 34M222 50L272 74M222 50L272 114M222 82L272 34M222 82L272 74M222 82L272 114M222 114L272 34M222 114L272 74M222 114L272 114M272 34L322 60M272 74L322 60M272 114L322 60M272 34L322 98M272 74L322 98M272 114L322 98"/>
+      <g class="f"><circle cx="222" cy="50" r="9"/><circle cx="222" cy="82" r="9"/><circle cx="222" cy="114" r="9"/><circle cx="272" cy="34" r="9"/><circle cx="272" cy="74" r="9"/><circle cx="272" cy="114" r="9"/><circle cx="322" cy="98" r="9"/></g><circle class="f yellow" cx="322" cy="60" r="11"/>
+      <rect class="f green" x="60" y="176" width="190" height="106" rx="8"/><rect class="f" x="214" y="188" width="48" height="24"/><rect class="f" x="214" y="218" width="48" height="24"/><rect class="f" x="214" y="248" width="48" height="24"/><rect class="ink" x="116" y="208" width="40" height="40"/><path class="ink" d="M76 182h104v10H76z"/><circle class="f" cx="72" cy="270" r="5"/>
+      <text x="60" y="34">camera</text><text x="272" y="150">model</text><text x="62" y="306">Raspberry Pi</text>
+    </svg>
+  </div>
+
+  <dl class="skills">
+    <div class="s-yellow"><dt>Programming</dt><dd><ul><li>Python</li><li>C#</li><li>Arduino C++</li><li>MELFA BASIC</li></ul></dd></div>
+    <div class="s-blue"><dt>Robotics and automation</dt><dd><ul><li>Mitsubishi RV-8CRL</li><li>Forward kinematics</li><li>Pick and place</li><li>Robot teleoperation</li></ul></dd></div>
+    <div class="s-pink"><dt>AI and computer vision</dt><dd><ul><li>OpenCV</li><li>MediaPipe hand tracking</li><li>Colour detection</li><li>Edge Impulse</li></ul></dd></div>
+    <div class="s-green"><dt>Embedded systems</dt><dd><ul><li>Arduino</li><li class="todo">Add: other boards and sensors you've used</li></ul></dd></div>
+    <div class="s-ink"><dt>Development tools</dt><dd><ul><li>RT ToolBox3</li><li>RoboAnalyzer</li><li>Edge Impulse Studio</li><li class="todo">Add: editors, CAD, version control</li></ul></dd></div>
+  </dl>
+</section>
+
+<!-- Line-following robot: drives along the tape as the page scrolls -->
+<svg class="track" height="170" role="img" aria-label="A small two-wheeled robot following a line">
+  <path class="tape" d="M0 85H2000"/>
+  <g id="bot" transform="translate(120 85)"><path class="wave" d="M46-12q8 12 0 24M56-19q14 19 0 38M66-26q20 26 0 52"/><path class="ink" d="M-26-34h28v10h-28zM-26 24h28v10h-28z"/><rect class="f yellow" x="-38" y="-24" width="70" height="48" rx="8"/><rect class="f blue" x="-28" y="-14" width="32" height="28"/><path class="ink" d="M-20-7h14v14h-14z"/><path class="f" d="M28-18h10v36H28z"/></g>
+</svg>
+
+<!-- ============ EXPERIENCE ============
+  Copy a <li> for each entry. Photos: assets/images/experience/
+  One photo: class="pics". Two landscape photos: "pics two". Two portrait photos: "pics two tall". -->
+<section id="experience">
+  <h2><svg class="i" viewBox="0 0 64 64" aria-hidden="true"><use href="#p-wheel"/></svg>Experience and activities</h2>
+  <ul class="log">
+    <li>
+      <div class="pics two tall">
+        <a class="shot" href="assets/images/experience/techfest-2026-bot-league.jpg"><img loading="lazy" width="900" height="1100" src="assets/images/experience/techfest-2026-bot-league.jpg" alt="Tanmay beside the Bot League robotics banner at Techfest 2026" data-caption="Techfest 2026, Bot League robotics"></a>
+        <a class="shot" href="assets/images/experience/iit-bombay.jpg"><img loading="lazy" width="900" height="1340" src="assets/images/experience/iit-bombay.jpg" alt="Tanmay in front of the painted IIT Bombay emblem" data-caption="At IIT Bombay"></a>
+      </div>
+      <div><h3>Techfest 2026, IIT Bombay</h3><p>At the Bot League robotics event, 16 to 18 December 2026.</p><p class="todo">Add: whether you competed or attended, and what you took from it</p></div>
+    </li>
+    <li>
+      <div class="pics two">
+        <a class="shot" href="assets/images/experience/slam-presentation-01.jpg"><img loading="lazy" width="900" height="585" src="assets/images/experience/slam-presentation-01.jpg" alt="Tanmay presenting a slide on SLAM in robotics to a class" data-caption="Presenting SLAM in robotics"></a>
+        <a class="shot" href="assets/images/experience/slam-presentation-02.jpg"><img loading="lazy" width="900" height="580" src="assets/images/experience/slam-presentation-02.jpg" alt="Tanmay explaining SLAM in front of a slide with a 3D map" data-caption="Explaining how a robot maps an unknown space"></a>
+      </div>
+      <div><h3>Presentation on SLAM in robotics</h3><p>How a robot builds a map of an unknown place while working out its own position in it, using LiDAR, cameras and IMUs.</p><p class="todo">Add: occasion and month</p></div>
+    </li>
+    <li>
+      <div class="pics">
+        <a class="shot" href="assets/images/experience/fanuc.jpg"><img loading="lazy" width="900" height="710" src="assets/images/experience/fanuc.jpg" alt="Tanmay in front of a large FANUC sign" data-caption="At FANUC"></a>
+      </div>
+      <div><h3>FANUC</h3><p class="todo">Add: type of visit, place and month</p><p class="todo">Add: which robots or systems you saw or used</p></div>
+    </li>
+    <li class="plain draft">
+      <div><h3>Workshops, hackathons and clubs</h3><p class="todo">Add: name, organiser, month and your part in it</p></div>
+    </li>
+  </ul>
+</section>
+
+<!-- ============ RESEARCH INTERESTS ============ -->
+<section id="research">
+  <h2><svg class="i" viewBox="0 0 64 64" aria-hidden="true"><use href="#p-wave"/></svg>Research interests</h2>
+  <div class="lab">
+  <!-- Simulated LiDAR: a robot drives a loop, casts rays at the walls and keeps the points they hit -->
+  <figure class="lidar"><canvas id="lidar" width="640" height="460" role="img" aria-label="Simulated LiDAR scan: a robot maps the walls of a room as it drives"></canvas>
+    <figcaption>Simulated LiDAR scan. The robot maps the room as it drives.</figcaption></figure>
+  <ul class="research">
+    <li><svg viewBox="0 0 90 70" aria-hidden="true"><path d="M10 64h34M27 64V48L46 24 72 34"/><circle class="f yellow" cx="27" cy="46" r="8"/><circle class="f yellow" cx="46" cy="23" r="7"/><path d="M72 34l10-4M72 34l8 8"/></svg>
+      <h3>Robotics</h3><p>How a robot's geometry and joints turn a goal into motion.</p></li>
+    <li><svg viewBox="0 0 90 70" aria-hidden="true"><path d="M14 22V10h14M62 10h14v12M76 48v12H62M28 60H14V48"/><circle class="f pink" cx="45" cy="35" r="14"/><circle class="ink" cx="45" cy="35" r="5"/></svg>
+      <h3>Computer vision</h3><p>Getting from camera pixels to a position a robot can act on.</p></li>
+    <li><svg viewBox="0 0 90 70" aria-hidden="true"><path class="dash" d="M10 60C30 60 20 14 48 14s18 34 36 30"/><rect class="f green" x="38" y="34" width="16" height="16"/><circle class="ink" cx="10" cy="60" r="5"/><path d="M76 38l8 6-6 8"/></svg>
+      <h3>Autonomous systems</h3><p>Machines that sense, decide and move without a remote.</p></li>
+    <li><svg viewBox="0 0 90 70" aria-hidden="true"><path d="M20 62L16 38M20 62L30 34M20 62L42 40M20 62L46 52"/><g class="f blue"><circle cx="16" cy="36" r="5"/><circle cx="30" cy="31" r="5"/><circle cx="43" cy="38" r="5"/><circle cx="48" cy="51" r="5"/><circle cx="20" cy="62" r="5"/></g><path d="M60 20h22M60 20v12M82 20v12M71 20V6"/></svg>
+      <h3>Human-robot interaction</h3><p>Natural ways to guide a robot, such as moving your own hand.</p></li>
+    <li><svg viewBox="0 0 90 70" aria-hidden="true"><path d="M6 54H84M12 54a6 6 0 1 0 .1 0M78 54a6 6 0 1 0 .1 0M45 54a6 6 0 1 0 .1 0"/><rect class="f yellow" x="16" y="36" width="16" height="16"/><rect class="f pink" x="54" y="36" width="16" height="16"/><path d="M43 6V20M36 20h14M36 20v8M50 20v8"/></svg>
+      <h3>Intelligent automation</h3><p>Industrial cells that see what is in front of them and adjust.</p></li>
+  </ul>
+  </div>
+</section>
+
+<!-- ============ ACHIEVEMENTS ============
+  Copy a <figure> for each award or certificate. Images: assets/images/certificates/ -->
+<section id="achievements">
+  <h2><svg class="i" viewBox="0 0 64 64" aria-hidden="true"><use href="#p-grip"/></svg>Achievements</h2>
+  <div class="certs">
+    <figure class="polaroid draft"><a class="shot draft" href="assets/images/certificates/award-01.jpg"><img loading="lazy" width="1200" height="900" src="assets/images/certificates/award-01.jpg" alt="Placeholder for an award" data-caption="Image to add: award"></a>
+      <figcaption>Awards</figcaption><p class="todo">Add: award, organiser, date</p></figure>
+    <figure class="polaroid draft"><a class="shot draft" href="assets/images/certificates/certificate-01.jpg"><img loading="lazy" width="1200" height="900" src="assets/images/certificates/certificate-01.jpg" alt="Placeholder for a certificate" data-caption="Image to add: certificate"></a>
+      <figcaption>Certificates</figcaption><p class="todo">Add: course, issuer, date</p></figure>
+    <figure class="polaroid"><a class="shot" href="assets/images/certificates/competition-01.jpg"><img loading="lazy" width="1280" height="782" src="assets/images/certificates/competition-01.jpg" alt="Tanmay beside the ROC 2026 RoboAnalyzer competition banner" data-caption="ROC 2026, KIIT Bhubaneswar" style="object-position:100% 50%"></a>
+      <figcaption>ROC 2026</figcaption><p class="about-cert">RoboAnalyzer based competition, version 7.0, at KIIT, Bhubaneswar</p><p class="todo">Add: your entry and result</p></figure>
+  </div>
+</section>
+</main>
+
+<!-- ============ CONTACT ============ -->
+<footer id="contact">
+  <h2><svg class="i" viewBox="0 0 64 64" aria-hidden="true"><use href="#p-signal"/></svg>Contact</h2>
+  <p>I'm glad to talk about robotics, computer vision, internships and project ideas.</p>
+  <ul>
+    <!-- EMAIL: the address appears twice on this line -->
+    <li><a href="mailto:tanmaykagwade@gmail.com">tanmaykagwade@gmail.com</a></li>
+    <li><a href="https://www.linkedin.com/in/tanmay-kagwade-4a8587313/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a></li>
+    <li><a href="https://github.com/MiTanmay" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg>GitHub</a></li>
+    <!-- Copy a line above for any other social link -->
+    <li class="draft"><a href="assets/documents/resume.pdf" download="Tanmay-Kagwade-Resume.pdf">Resume (PDF)</a></li>
+  </ul>
+  <p class="end">© 2026 Tanmay Kagwade. The handwritten introduction is my own hand.</p>
+</footer>
+</div>
+
+<!-- Image viewer -->
+<dialog id="viewer" aria-label="Image viewer">
+  <img alt=""><p></p>
+  <div><button data-go="-1">Previous</button><button data-go="1">Next</button><button data-close>Close</button></div>
+</dialog>
+<script src="script.js"></script>
+</body>
+</html>
