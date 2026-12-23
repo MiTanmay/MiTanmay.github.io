@@ -104,6 +104,8 @@ The section currently shows only links to Instagram and YouTube. To put photos, 
 
 To update later, upload the changed files again, or run `git add . && git commit -m "Update" && git push`.
 
+Browsers can keep an old copy for about 10 minutes. If a change does not show, press Ctrl + Shift + R. After changing a `.css` or `.js` file, also raise the `?v=` numbers in `index.html`.
+
 File names are case-sensitive on GitHub: `Photo.JPG` and `photo.jpg` are different files.
 
 ## Fonts
