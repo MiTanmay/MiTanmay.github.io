@@ -74,7 +74,7 @@ Each project is one `<article class="folder ...">` block.
 
 ## Beyond Engineering: photos, piano, Suno
 
-Everything in this section is listed in `beyond-content.js`. Each entry is one line; examples are in the file.
+The section currently shows only links to Instagram and YouTube. To put photos, recordings or tracks on the page itself, list them in `beyond-content.js`, one line each; examples are in the file. Empty lists show nothing.
 
 - **Photo:** upload it to a folder in `assets/images/photography/`, then add a line under `photos` such as
   `{ file: 'birds/kingfisher-01.jpg', caption: '...', species: '...', camera: '...' },`

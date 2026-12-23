@@ -27,11 +27,7 @@
     const used = KINDS.filter(k => photos.some(p => kind(p) === k));
     tabs.append(...['all', ...used].map(k => { const b = el('button', { type: 'button', textContent: name(k), onclick: () => hang(k) }); b.dataset.k = k; return b; }));
     hang('all');
-  } else {
-    tabs.remove();
-    wall.classList.add('empty');
-    wall.replaceChildren(...KINDS.map(k => { return el('div', { className: 'print' }, el('b', { textContent: name(k) }), el('span', { textContent: 'Photographs to be added' })); }));
-  }
+  } else { tabs.remove(); wall.remove(); }
 
   /* Full-screen viewer */
   const view = $('#photo'), big = view.querySelector('img'), info = view.querySelector('p');
@@ -67,12 +63,13 @@
   };
 
   /* ---------- Piano ---------- */
-  $('#pieces').replaceChildren(...(piano.length ? piano.map(t => {
+  if (!piano.length) $('#pieces').remove();
+  else $('#pieces').replaceChildren(...piano.map(t => {
     const li = el('li', {}, el('h5', { textContent: t.title }), t.about && el('p', { textContent: t.about }));
     if (t.video) { const v = el('video', { src: 'assets/videos/piano/' + t.video, controls: true, preload: 'metadata', playsInline: true }); v.addEventListener('play', () => solo(v)); media.push(v); li.append(v); }
     else if (t.audio) li.append(player('assets/audio/piano/' + t.audio, t.title));
     return li;
-  }) : [el('li', { className: 'soon', textContent: 'Piano recordings and performance videos to be added' })]));
+  }));
 
   // Playable keyboard: two octaves, simple synthesised notes
   const keys = $('#keys'), NOTES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
@@ -101,7 +98,8 @@
   });
 
   /* ---------- Suno AI ---------- */
-  $('#tracks').replaceChildren(...(suno.length ? suno.map(t => {
+  if (!suno.length) $('#tracks').remove();
+  else $('#tracks').replaceChildren(...suno.map(t => {
     const art = el('div', { className: 'art' });
     const src = t.cover ? 'assets/audio/suno-ai/' + t.cover : t.youtube && `https://i.ytimg.com/vi/${t.youtube}/hqdefault.jpg`;
     const pic = src && el('img', { src, alt: '', loading: 'lazy', onerror() { this.remove(); } });
@@ -118,5 +116,5 @@
     return el('li', {}, art, el('h5', { textContent: t.title }), el('p', { className: 'genre', textContent: [t.genre, t.length].filter(Boolean).join(', ') }), t.about && el('p', { textContent: t.about }),
       t.audio && player('assets/audio/suno-ai/' + t.audio, t.title),
       el('p', { className: 'made' }, el('span', { textContent: 'AI-assisted' }), ...links.map(([n, href]) => el('a', { href, target: '_blank', rel: 'noopener', textContent: 'Open on ' + n }))));
-  }) : [el('li', { className: 'soon', textContent: 'Tracks to be added' })]));
+  }));
 }

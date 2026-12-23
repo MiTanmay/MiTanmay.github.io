@@ -1,5 +1,7 @@
 /* =====================================================================
-   BEYOND ENGINEERING: this is the only file you edit to add photos,
+   BEYOND ENGINEERING. The lists are empty, so the page shows only the
+   Instagram and YouTube links. If you ever want items on the page itself,
+   this is the only file you edit to add photos,
    piano recordings and Suno tracks. Copy an example, remove the // and
    change the words. Keep the quotes and the comma at the end.
    The order here is the order on the page.
@@ -27,14 +29,8 @@ const BEYOND = {
        youtube: 'the code after watch?v= in the address'
        audio:   'file.mp3'  (put it in assets/audio/suno-ai/)
      Optional: genre, about, length, suno: 'https://suno.com/song/...' and
-     cover: 'file.jpg' (put it beside the audio file).
-     Titles, genres and lengths below come from youtube.com/@Taalmay. */
+     cover: 'file.jpg' (put it beside the audio file). */
   suno: [
-    { title: 'Where the Mountains Breathe', genre: 'Bamboo flute lofi', about: '', length: '3:02', youtube: 'MES9pJRhvGY' },
-    { title: 'Ugra Naad', genre: 'Cinematic devotional', about: 'Divine Wrath of Narasimha', length: '5:08', youtube: 'Pfd8RsTz6jA' },
-    { title: 'Sitar Tandav', genre: 'Cinematic instrumental', about: '', length: '4:49', youtube: 'bFiYnSgZKKY' },
-    { title: 'Slow River In My Chest', genre: 'Afrobeat funk', about: '', length: '3:17', youtube: 'qcOkSxDmF7Y' },
-    { title: 'Black Leather Halo', genre: 'Garage alt-rock', about: '', length: '3:28', youtube: 'bjQsaZic0rw' },
-    { title: 'Eclipse of the Eternal', genre: 'Orchestral film score', about: '', length: '4:34', youtube: 'dAJqwZ6iAyM' },
+    // { title: 'Name of the track', genre: 'Genre', about: 'One short sentence.', length: '3:02', youtube: 'MES9pJRhvGY' },
   ],
 };
