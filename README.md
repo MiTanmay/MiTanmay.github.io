@@ -6,12 +6,17 @@ Plain HTML, CSS and JavaScript. No build step: open `index.html` in a browser to
 portfolio/
   index.html        all text, projects and links
   style.css         look; adjustable settings are at the top
+  beyond-content.js photos, piano and Suno tracks (edit this)
+  beyond.js         draws that section (no need to edit)
   script.js         menu, image viewer, robot arm, gears, LiDAR (no need to edit)
   assets/
     fonts/          your handwriting font and the other typefaces
     images/
       profile/  handwriting/  projects/  certificates/  experience/
     documents/resume.pdf
+    images/photography/   wildlife/  birds/  nature/  architecture/  travel/
+    audio/                piano/  suno-ai/
+    videos/piano/
 ```
 
 ## Finishing the site
@@ -66,6 +71,19 @@ Each project is one `<article class="folder ...">` block.
 - **Add a photo:** copy one `<a class="shot">` line in the gallery and change the file name (it appears twice), `alt` and `data-caption`. The first image is the large one.
 - **Add a project:** copy a whole block. Choose a colour (`ink`, `yellow`, `blue`, `mint`) and a tab position (`--tab:0` to `--tab:3`).
 - Images named `-01-overview` are illustrations, not your real builds. Swap them out as you get good photos.
+
+## Beyond Engineering: photos, piano, Suno
+
+Everything in this section is listed in `beyond-content.js`. Each entry is one line; examples are in the file.
+
+- **Photo:** upload it to a folder in `assets/images/photography/`, then add a line under `photos` such as
+  `{ file: 'birds/kingfisher-01.jpg', caption: '...', species: '...', camera: '...' },`
+  Only `file` is needed. The folder sets the category, and empty categories stay hidden. Any shape works and nothing is cropped.
+- **Piano:** upload an `.mp3` to `assets/audio/piano/` or an `.mp4` to `assets/videos/piano/`, then add a line under `piano`.
+- **Suno:** add a line under `suno` with a YouTube code, or an `.mp3` in `assets/audio/suno-ai/`, plus a Suno link if you like.
+- **Replace** by uploading a file with the same name. **Reorder** by moving lines. **Remove** by deleting the line.
+- Export photos about 2400 px on the long side. That is sharp full screen and keeps the page quick. GitHub refuses files over 100 MB (25 MB when uploading in the browser), so put long videos on YouTube.
+- Photos can carry the GPS position where they were taken. Remove location data before uploading, above all for wildlife and for home.
 
 ## Publish on GitHub Pages
 
