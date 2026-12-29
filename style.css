@@ -193,7 +193,7 @@ h1 span{display:block}
 
 /* ---------- EXPERIENCE, RESEARCH, ACHIEVEMENTS ---------- */
 .log li{display:grid;grid-template-columns:420px 1fr;gap:32px;align-items:center;padding:24px 0;border-top:2px solid var(--ink)}
-.log li.plain{grid-template-columns:1fr}
+.log li.plain{grid-template-columns:1fr}.plain>div{display:grid;grid-template-columns:420px 1fr;gap:12px 32px}.plain h3{margin:0;line-height:1.2}
 .pics{display:grid;gap:14px}.pics.two{grid-template-columns:1fr 1fr}.pics.tall img{aspect-ratio:4/5}
 .log h3{font-size:26px;margin-bottom:12px}.log p+p{margin-top:8px}
 .log .shot{box-shadow:0 2px 8px #0003}
@@ -299,7 +299,7 @@ dialog button{font:600 16px var(--body);color:var(--ink);background:#fff;border:
   .folder{padding:36px 28px 88px}
   .bench{grid-template-columns:1fr 1fr}.bench svg:last-child{grid-column:1/-1;max-width:360px;margin:auto}
   .skills>div{grid-template-columns:1fr;gap:12px}
-  .log li{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .log li{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.plain>div{grid-template-columns:minmax(0,1fr)}
   .piano{grid-template-columns:minmax(0,1fr);gap:28px}#tracks{grid-template-columns:1fr 1fr}.photography,.music{padding:44px 32px}
 }
 @media(max-width:600px){
